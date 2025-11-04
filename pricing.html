@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pakistan Cybersecurity Services Pricing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e293b 0%, #1e40af 50%, #1e293b 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: #bfdbfe;
+            font-size: 1.1rem;
+        }
+
+        .filters {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .filter-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .filter-group input,
+        .filter-group select {
+            width: 100%;
+            padding: 0.625rem 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 0.5rem;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .filter-group input::placeholder {
+            color: #d1d5db;
+        }
+
+        .filter-group select option {
+            background: #1e293b;
+            color: #fff;
+        }
+
+        .btn-export {
+            width: 100%;
+            padding: 0.625rem 1.5rem;
+            background: #16a34a;
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+            margin-top: 1.7rem;
+        }
+
+        .btn-export:hover {
+            background: #15803d;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            padding: 1.5rem;
+            border-radius: 1rem;
+            color: white;
+        }
+
+        .stat-card.blue { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .stat-card.purple { background: linear-gradient(135deg, #a855f7, #9333ea); }
+        .stat-card.green { background: linear-gradient(135deg, #22c55e, #16a34a); }
+        .stat-card.orange { background: linear-gradient(135deg, #f97316, #ea580c); }
+
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-card .label {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        .table-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        th {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        th.text-right {
+            text-align: right;
+        }
+
+        td {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.875rem;
+        }
+
+        td.text-right {
+            text-align: right;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(59, 130, 246, 0.2);
+            color: #bfdbfe;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .price {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+        }
+
+        .price.min { color: #86efac; }
+        .price.max { color: #fdba74; }
+
+        .notes-section {
+            margin-top: 1.5rem;
+            background: rgba(250, 204, 21, 0.1);
+            border: 1px solid rgba(250, 204, 21, 0.3);
+            border-radius: 1rem;
+            padding: 1.5rem;
+        }
+
+        .notes-section h3 {
+            color: #fde047;
+            margin-bottom: 1rem;
+            font-size: 1.125rem;
+        }
+
+        .notes-section ul {
+            list-style: none;
+            color: #fef9c3;
+        }
+
+        .notes-section li {
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .companies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .company-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1rem;
+            padding: 1rem;
+        }
+
+        .company-card h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .company-card .website {
+            color: #bfdbfe;
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .company-card .location {
+            color: #d1d5db;
+            font-size: 0.75rem;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: #bfdbfe;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Pakistan Cybersecurity Services Pricing</h1>
+            <p>Comprehensive pricing guide for cybersecurity services in Pakistani Rupees (PKR)</p>
+        </div>
+
+        <div class="filters">
+            <div class="filter-grid">
+                <div class="filter-group">
+                    <label>Search</label>
+                    <input type="text" id="searchInput" placeholder="Search services...">
+                </div>
+                <div class="filter-group">
+                    <label>Company</label>
+                    <select id="companyFilter">
+                        <option value="all">All Companies</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Service Type</label>
+                    <select id="serviceTypeFilter">
+                        <option value="all">All Types</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <button class="btn-export" onclick="exportToCSV()">📥 Export to CSV</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card blue">
+                <div class="value" id="totalServices">0</div>
+                <div class="label">Total Services</div>
+            </div>
+            <div class="stat-card purple">
+                <div class="value" id="totalCompanies">0</div>
+                <div class="label">Companies</div>
+            </div>
+            <div class="stat-card green">
+                <div class="value" id="minPrice">PKR 0</div>
+                <div class="label">Min Price</div>
+            </div>
+            <div class="stat-card orange">
+                <div class="value" id="maxPrice">PKR 0</div>
+                <div class="label">Max Price</div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Service</th>
+                        <th>Type</th>
+                        <th class="text-right">Min Price</th>
+                        <th class="text-right">Max Price</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                </tbody>
+            </table>
+        </div>
+
+        <div class="notes-section">
+            <h3>⚠️ Important Notes:</h3>
+            <ul>
+                <li>• Prices are approximate and vary based on scope, complexity, and project requirements</li>
+                <li>• Most companies work on a "Request for Quote" basis for custom pricing</li>
+                <li>• Enterprise services typically require detailed scoping before pricing</li>
+                <li>• Annual contracts often receive 10-20% discounts</li>
+                <li>• Prices include testing but may not include remediation support</li>
+                <li>• Training prices are per participant or per course</li>
+                <li>• MSP/MDR services are typically monthly retainers</li>
+                <li>• Contact companies directly for accurate, project-specific quotes</li>
+            </ul>
+        </div>
+
+        <div class="companies-grid">
+            <div class="company-card">
+                <h4>IdealSols</h4>
+                <div class="website">idealsols.com</div>
+                <div class="location">Islamabad, Pakistan</div>
+            </div>
+            <div class="company-card">
+                <h4>Tier3</h4>
+                <div class="website">tier3.pk</div>
+                <div class="location">Islamabad, Pakistan</div>
+            </div>
+            <div class="company-card">
+                <h4>Apprise Cyber</h4>
+                <div class="website">apprise-cyber.com</div>
+                <div class="location">Karachi, Pakistan</div>
+            </div>
+            <div class="company-card">
+                <h4>Cyberatic</h4>
+                <div class="website">cyberatic.net</div>
+                <div class="location">Pakistan</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const pricingData = [
+            // IdealSols
+            { company: 'IdealSols', service: 'Web Application Penetration Testing', minPrice: 200000, maxPrice: 500000, type: 'VAPT', notes: 'Basic web testing ranges' },
+            { company: 'IdealSols', service: 'Mobile App Penetration Testing', minPrice: 150000, maxPrice: 450000, type: 'VAPT', notes: 'iOS & Android testing' },
+            { company: 'IdealSols', service: 'Network Penetration Testing', minPrice: 250000, maxPrice: 600000, type: 'VAPT', notes: 'Internal & External network' },
+            { company: 'IdealSols', service: 'API Penetration Testing', minPrice: 180000, maxPrice: 400000, type: 'VAPT', notes: 'REST/SOAP API testing' },
+            { company: 'IdealSols', service: 'Cloud Penetration Testing', minPrice: 300000, maxPrice: 700000, type: 'VAPT', notes: 'AWS, Azure, GCP' },
+            { company: 'IdealSols', service: 'Source Code Review', minPrice: 200000, maxPrice: 500000, type: 'VAPT', notes: 'SAST & DAST analysis' },
+            { company: 'IdealSols', service: 'Red Team Assessment', minPrice: 500000, maxPrice: 1500000, type: 'Advanced', notes: 'Full attack simulation' },
+            { company: 'IdealSols', service: 'Vulnerability Assessment (Basic)', minPrice: 80000, maxPrice: 200000, type: 'VA', notes: 'Automated scanning' },
+            { company: 'IdealSols', service: 'CEH Training', minPrice: 150000, maxPrice: 250000, type: 'Training', notes: 'Per student/course' },
+            { company: 'IdealSols', service: 'OSCP Training', minPrice: 200000, maxPrice: 350000, type: 'Training', notes: 'Advanced pentesting' },
+            
+            // Tier3 Pakistan
+            { company: 'Tier3', service: 'Web Application VAPT (Small)', minPrice: 50000, maxPrice: 150000, type: 'VAPT', notes: 'Small-scale web testing' },
+            { company: 'Tier3', service: 'Web Application VAPT (Medium)', minPrice: 150000, maxPrice: 400000, type: 'VAPT', notes: 'Medium complexity' },
+            { company: 'Tier3', service: 'Network Penetration Testing', minPrice: 200000, maxPrice: 500000, type: 'VAPT', notes: 'Comprehensive network audit' },
+            { company: 'Tier3', service: 'Attack Surface Analysis', minPrice: 150000, maxPrice: 350000, type: 'Assessment', notes: 'Risk-based approach' },
+            { company: 'Tier3', service: 'Threat Intelligence Services', minPrice: 100000, maxPrice: 300000, type: 'Intelligence', notes: 'Monthly retainer' },
+            { company: 'Tier3', service: 'Managed Detection & Response (MXDR)', minPrice: 200000, maxPrice: 500000, type: 'MSP', notes: 'Per month/24x7 monitoring' },
+            { company: 'Tier3', service: 'Incident Response', minPrice: 150000, maxPrice: 400000, type: 'IR', notes: 'Per incident' },
+            { company: 'Tier3', service: 'Cybersecurity Training (Basic)', minPrice: 35000, maxPrice: 80000, type: 'Training', notes: 'Per month/per course' },
+            { company: 'Tier3', service: 'Cybersecurity Training (Advanced)', minPrice: 80000, maxPrice: 200000, type: 'Training', notes: 'Advanced courses' },
+            { company: 'Tier3', service: 'Exploit Development Training', minPrice: 150000, maxPrice: 300000, type: 'Training', notes: 'Specialized training' },
+            
+            // Apprise Cyber
+            { company: 'Apprise Cyber', service: 'Web Application Penetration Testing', minPrice: 150000, maxPrice: 450000, type: 'VAPT', notes: 'Manual + automated testing' },
+            { company: 'Apprise Cyber', service: 'Mobile App Penetration Testing', minPrice: 180000, maxPrice: 400000, type: 'VAPT', notes: 'iOS & Android' },
+            { company: 'Apprise Cyber', service: 'Network Penetration Testing', minPrice: 200000, maxPrice: 500000, type: 'VAPT', notes: 'Internal/External' },
+            { company: 'Apprise Cyber', service: 'API Security Testing', minPrice: 150000, maxPrice: 350000, type: 'VAPT', notes: 'REST/GraphQL APIs' },
+            { company: 'Apprise Cyber', service: 'Cloud Security Assessment', minPrice: 250000, maxPrice: 600000, type: 'VAPT', notes: 'Multi-cloud support' },
+            { company: 'Apprise Cyber', service: 'Vulnerability Assessment', minPrice: 80000, maxPrice: 200000, type: 'VA', notes: 'Automated + manual' },
+            { company: 'Apprise Cyber', service: 'Managed Security Services (MSS)', minPrice: 150000, maxPrice: 400000, type: 'MSP', notes: 'Per month' },
+            { company: 'Apprise Cyber', service: 'Security Code Review', minPrice: 200000, maxPrice: 500000, type: 'VAPT', notes: 'Source code audit' },
+            { company: 'Apprise Cyber', service: 'GRC Consulting', minPrice: 100000, maxPrice: 300000, type: 'Consulting', notes: 'Governance, Risk, Compliance' },
+            { company: 'Apprise Cyber', service: 'Digital Forensics', minPrice: 200000, maxPrice: 600000, type: 'Forensics', notes: 'Per investigation' },
+            { company: 'Apprise Cyber', service: 'Incident Response', minPrice: 150000, maxPrice: 400000, type: 'IR', notes: 'Emergency response' },
+            { company: 'Apprise Cyber', service: 'Compromise Assessment', minPrice: 250000, maxPrice: 700000, type: 'Assessment', notes: 'Threat hunting' },
+            
+            // Cyberatic
+            { company: 'Cyberatic', service: 'Endpoint Security (Managed)', minPrice: 5000, maxPrice: 15000, type: 'MSP', notes: 'Per endpoint/month' },
+            { company: 'Cyberatic', service: 'SOC Services', minPrice: 150000, maxPrice: 400000, type: 'MSP', notes: 'Per month/24x7' },
+            { company: 'Cyberatic', service: 'Penetration Testing', minPrice: 150000, maxPrice: 400000, type: 'VAPT', notes: 'Web/Network/Mobile' },
+            { company: 'Cyberatic', service: 'Ethical Hacking Services', minPrice: 120000, maxPrice: 350000, type: 'VAPT', notes: 'Comprehensive testing' },
+            { company: 'Cyberatic', service: 'Vulnerability Management', minPrice: 80000, maxPrice: 200000, type: 'VA', notes: 'Continuous monitoring' },
+            { company: 'Cyberatic', service: 'Security Awareness Training', minPrice: 50000, maxPrice: 150000, type: 'Training', notes: 'Per session/group' },
+            
+            // Market Standards
+            { company: 'Market Standard', service: 'Simple Web App Testing', minPrice: 100000, maxPrice: 300000, type: 'VAPT', notes: 'Small websites' },
+            { company: 'Market Standard', service: 'Medium Web App Testing', minPrice: 300000, maxPrice: 800000, type: 'VAPT', notes: 'Complex applications' },
+            { company: 'Market Standard', service: 'Enterprise Web App Testing', minPrice: 800000, maxPrice: 2000000, type: 'VAPT', notes: 'Large enterprise apps' },
+            { company: 'Market Standard', service: 'Network Security Audit (Small)', minPrice: 150000, maxPrice: 400000, type: 'VAPT', notes: 'Few systems' },
+            { company: 'Market Standard', service: 'Network Security Audit (Medium)', minPrice: 400000, maxPrice: 1000000, type: 'VAPT', notes: 'Medium networks' },
+            { company: 'Market Standard', service: 'Network Security Audit (Large)', minPrice: 1000000, maxPrice: 3000000, type: 'VAPT', notes: 'Complex infrastructure' },
+            { company: 'Market Standard', service: 'Mobile App Security Testing', minPrice: 150000, maxPrice: 500000, type: 'VAPT', notes: 'iOS/Android' },
+            { company: 'Market Standard', service: 'API Security Testing', minPrice: 120000, maxPrice: 350000, type: 'VAPT', notes: 'REST/SOAP APIs' },
+            { company: 'Market Standard', service: 'Cloud Security Assessment', minPrice: 250000, maxPrice: 700000, type: 'VAPT', notes: 'AWS/Azure/GCP' },
+            { company: 'Market Standard', service: 'IoT Security Testing', minPrice: 200000, maxPrice: 600000, type: 'VAPT', notes: 'IoT devices/systems' },
+            { company: 'Market Standard', service: 'Security Operations Center (SOC)', minPrice: 200000, maxPrice: 600000, type: 'MSP', notes: 'Per month' },
+            { company: 'Market Standard', service: 'Managed Security Services', minPrice: 150000, maxPrice: 500000, type: 'MSP', notes: 'Monthly retainer' },
+            { company: 'Market Standard', service: 'Incident Response Retainer', minPrice: 100000, maxPrice: 300000, type: 'IR', notes: 'Annual retainer' },
+            { company: 'Market Standard', service: 'ISO 27001 Consulting', minPrice: 300000, maxPrice: 800000, type: 'Consulting', notes: 'Full implementation' },
+            { company: 'Market Standard', service: 'PCI DSS Compliance', minPrice: 250000, maxPrice: 700000, type: 'Consulting', notes: 'Assessment & implementation' },
+            { company: 'Market Standard', service: 'Security Awareness Training', minPrice: 50000, maxPrice: 200000, type: 'Training', notes: 'Per organization' },
+        ];
+
+        let filteredData = [...pricingData];
+
+        function formatPKR(amount) {
+            return 'PKR ' + amount.toLocaleString('en-PK');
+        }
+
+        function populateFilters() {
+            const companies = ['all', ...new Set(pricingData.map(item => item.company))];
+            const types = ['all', ...new Set(pricingData.map(item => item.type))];
+
+            const companyFilter = document.getElementById('companyFilter');
+            const serviceTypeFilter = document.getElementById('serviceTypeFilter');
+
+            companies.forEach(company => {
+                const option = document.createElement('option');
+                option.value = company;
+                option.textContent = company === 'all' ? 'All Companies' : company;
+                companyFilter.appendChild(option);
+            });
+
+            types.forEach(type => {
+                const option = document.createElement('option');
+                option.value = type;
+                option.textContent = type === 'all' ? 'All Types' : type;
+                serviceTypeFilter.appendChild(option);
+            });
+        }
+
+        function filterData() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const selectedCompany = document.getElementById('companyFilter').value;
+            const selectedType = document.getElementById('serviceTypeFilter').value;
+
+            filteredData = pricingData.filter(item => {
+                const companyMatch = selectedCompany === 'all' || item.company === selectedCompany;
+                const typeMatch = selectedType === 'all' || item.type === selectedType;
+                const searchMatch = item.service.toLowerCase().includes(searchTerm) ||
+                                   item.company.toLowerCase().includes(searchTerm);
+                return companyMatch && typeMatch && searchMatch;
+            });
+
+            renderTable();
+            updateStats();
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+
+            if (filteredData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="no-results">No results found</td></tr>';
+                return;
+            }
+
+            filteredData.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${item.company}</strong></td>
+                    <td style="color: #bfdbfe;">${item.service}</td>
+                    <td><span class="badge">${item.type}</span></td>
+                    <td class="text-right price min">${formatPKR(item.minPrice)}</td>
+                    <td class="text-right price max">${formatPKR(item.maxPrice)}</td>
+                    <td style="color: #d1d5db;">${item.notes}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function updateStats() {
+            const uniqueCompanies = new Set(filteredData.map(item => item.company)).size;
+            const minPrice = Math.min(...filteredData.map(item => item.minPrice));
+            const maxPrice = Math.max(...filteredData.map(item => item.maxPrice));
+
+            document.getElementById('totalServices').textContent = filteredData.length;
+            document.getElementById('totalCompanies').textContent = uniqueCompanies;
+            document.getElementById('minPrice').textContent = formatPKR(minPrice);
+            document.getElementById('maxPrice').textContent = formatPKR(maxPrice);
+        }
+
+        function exportToCSV() {
+            const headers = ['Company', 'Service', 'Min Price (PKR)', 'Max Price (PKR)', 'Type', 'Notes'];
+            const rows = filteredData.map(item => [
+                item.company,
+                item.service,
+                item.minPrice,
+                item.maxPrice,
+                item.type,
+                item.notes
+            ]);
+
+            const csvContent = [
+                headers.join(','),
+                ...rows.map(row => row.map(cell => `"${cell}"`).join(','))
+            ].join('\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'pakistan_cybersecurity_pricing.csv');
+            link.style.visibility = 'hidden';
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', filterData);
+        document.getElementById('companyFilter').addEventListener('change', filterData);
+        document.getElementById('serviceTypeFilter').addEventListener('change', filterData);
+
+        // Initialize
+        populateFilters();
+        renderTable();
+        updateStats();
+    </script>
+</body>
+</html>
